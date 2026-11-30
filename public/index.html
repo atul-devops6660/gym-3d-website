@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promaker Health &amp; Fitness Club | Sector 15, Noida</title>
+<meta name="description" content="Promaker Health and Fitness Club, a gym in Sector 15, Noida.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;800&display=swap">
+<style>
+  /* ===== 1. THEME: change colours here ===== */
+  :root { --bg:#050506; --text:#f6f3ee; --muted:#b9b4ab; --gold:#e8b863; --ember:#ff5a1f;
+          --line:rgba(255,255,255,.13); --display:'Bebas Neue', Impact, sans-serif; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font-family:Manrope, system-ui, sans-serif; line-height:1.65; overflow-x:hidden; }
+
+  /* ===== 2. BACKGROUND layers ===== */
+  .bg, #scene { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; }
+  .bg { z-index:-2; overflow:hidden;
+        background:radial-gradient(60% 55% at 80% 30%, rgba(232,184,99,.2), transparent 70%),
+                   radial-gradient(55% 60% at 5% 85%, rgba(255,90,31,.18), transparent 70%); }
+  .bg::after { content:""; position:absolute; inset:-50% 0 0; opacity:.5;
+        background-image:linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+        background-size:70px 70px; transform:perspective(500px) rotateX(62deg); transform-origin:bottom;
+        -webkit-mask-image:linear-gradient(transparent 45%, #000); mask-image:linear-gradient(transparent 45%, #000); }
+  #scene { z-index:-1; transition:opacity .5s; }
+
+  /* ===== 3. LAYOUT ===== */
+  .glass { background:linear-gradient(140deg, rgba(255,255,255,.1), rgba(255,255,255,.02));
+           -webkit-backdrop-filter:blur(18px) saturate(140%); backdrop-filter:blur(18px) saturate(140%);
+           border:1px solid var(--line); box-shadow:0 30px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.16); }
+  nav { position:fixed; z-index:10; top:14px; left:4%; right:4%; display:flex; justify-content:space-between; align-items:center;
+        flex-wrap:wrap; gap:6px 16px; padding:10px 12px 10px 24px; border-radius:60px; }
+  .logo { font-family:var(--display); font-size:1.8rem; letter-spacing:3px; }
+  .logo span { color:var(--gold); }
+  nav div { display:flex; align-items:center; gap:26px; }
+  nav a { color:var(--text); text-decoration:none; font-size:.9rem; font-weight:600; }
+  nav a:hover { color:var(--gold); }
+  .btn, button { display:inline-block; border:0; border-radius:50px; padding:14px 32px; font:800 .95rem Manrope, system-ui, sans-serif;
+        background:linear-gradient(110deg, #f7d99a, var(--gold) 45%, #b98532); color:#17110a !important; text-decoration:none; cursor:pointer;
+        box-shadow:0 10px 35px rgba(232,184,99,.3); transition:transform .25s, box-shadow .25s; }
+  .btn:hover, button:hover { transform:translateY(-3px); box-shadow:0 16px 45px rgba(232,184,99,.5); }
+  nav .btn { padding:9px 22px; }
+  .ghost { background:transparent; color:var(--text) !important; border:1px solid var(--line); box-shadow:none; }
+
+  .hero { min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:120px 7% 60px; }
+  .eyebrow { color:var(--gold); letter-spacing:4px; text-transform:uppercase; font-size:.78rem; font-weight:800; }
+  h1, h2 { font-family:var(--display); font-weight:400; line-height:.95; letter-spacing:1px; }
+  h1 { font-size:clamp(3.2rem, min(10vw, 17vh), 10rem); margin:12px 0; }
+  h1, h2 { text-transform:uppercase; }
+  h1 span, h2 span { padding-bottom:.08em; margin-bottom:-.08em; display:block; width:fit-content; color:var(--gold);
+        background:linear-gradient(100deg, #fff0cc, var(--gold) 40%, var(--ember)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  .hero p { color:var(--muted); max-width:440px; margin-bottom:30px; font-size:1.05rem; }
+  .actions { display:flex; gap:14px; flex-wrap:wrap; }
+  .ticker { overflow:hidden; border-block:1px solid var(--line); padding:14px 0; white-space:nowrap; background:rgba(5,5,6,.5); }
+  .ticker div { display:inline-block; animation:tick 22s linear infinite; font-family:var(--display); font-size:2rem; letter-spacing:3px; color:var(--muted); }
+  @keyframes tick { to { transform:translateX(-50%); } }
+
+  section { padding:110px 7%; }
+  h2 { font-size:clamp(2.8rem, 6vw, 5rem); margin:8px 0 44px; }
+  h2 span { display:inline-block; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(235px, 1fr)); gap:24px; }
+  .card { position:relative; border-radius:26px; padding:34px 28px; transform-style:preserve-3d; transition:transform .15s, opacity .8s, translate .8s; }
+  .card::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .25s;
+        background:radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(247,217,154,.25), transparent 55%); }
+  .card:hover::after { opacity:1; }
+  .card > * { transform:translateZ(30px); }
+  .card .icon { font-size:2.6rem; }
+  .card h3 { font-family:var(--display); font-weight:400; font-size:1.9rem; letter-spacing:1px; margin:12px 0 4px; }
+  .card p, .card li { color:var(--muted); }
+  .card ul { list-style:none; margin:16px 0 26px; }
+  .card li::before { content:"✦ "; color:var(--gold); }
+  .price { font-family:var(--display); font-size:3.4rem; color:var(--gold); }
+  .featured { border-color:var(--gold); box-shadow:0 0 60px rgba(232,184,99,.25); }
+
+  .split { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:50px; align-items:center; }
+  .photo { padding:12px; max-width:430px; width:100%; justify-self:center; }
+  .photo img { display:block; width:100%; height:auto; border-radius:18px; }
+  form { display:grid; gap:14px; padding:34px; border-radius:28px; }
+  input, select, textarea { width:100%; font:inherit; padding:15px 18px; border-radius:14px; background:rgba(0,0,0,.4); color:var(--text); border:1px solid var(--line); }
+  input:focus, select:focus, textarea:focus { outline:2px solid var(--gold); }
+  select option { background:#15130f; }
+  #status { min-height:1.6em; text-align:center; }
+  .contact { text-align:center; border-radius:32px; padding:70px 20px; }
+  .contact p { color:var(--muted); margin-bottom:14px; }
+  footer { text-align:center; padding:30px; color:var(--muted); font-size:.85rem; }
+  .reveal { opacity:0; translate:0 50px; }
+
+  @media (max-width:800px) {
+    nav { border-radius:22px; padding:10px 16px; } nav .btn { display:none; } nav div { gap:18px; }
+    .hero { justify-content:flex-end; } section { padding:80px 6%; }
+  }
+  @media (prefers-reduced-motion:reduce) { .ticker div { animation:none; } }
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+</div>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<nav class="glass">
+  <span class="logo">PRO<span>MAKER</span></span>
+  <div>
+    <a href="#programs">Programs</a>
+    <a href="#plans">Plans</a>
+    <a href="#enquiry">Enquiry</a>
+    <a href="#contact">Contact</a>
+    <a class="btn" href="#enquiry">Join Now</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">Sector 15 · Noida</div>
+  <h1>Build your<span>strongest</span>self</h1>
+  <p>Promaker Health &amp; Fitness Club. Strength, cardio, mobility and personal coaching.</p>
+  <div class="actions">
+    <a class="btn" href="#enquiry">Start Today</a>
+    <a class="btn ghost" href="#programs">Explore Programs</a>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div>STRENGTH ✦ CARDIO ✦ MOBILITY ✦ PERSONAL TRAINING ✦ STRENGTH ✦ CARDIO ✦ MOBILITY ✦ PERSONAL TRAINING ✦&nbsp;</div></div>
+
+<section id="programs">
+  <div class="eyebrow">What we offer</div>
+  <h2>Our <span>programs</span></h2>
+  <div class="grid">
+    <div class="card glass"><div class="icon">🏋️</div><h3>Strength Training</h3><p>Free weights and machines to build muscle and power.</p></div>
+    <div class="card glass"><div class="icon">🏃</div><h3>Cardio</h3><p>Improve stamina and heart fitness.</p></div>
+    <div class="card glass"><div class="icon">🧘</div><h3>Yoga &amp; Mobility</h3><p>Work on flexibility, balance and recovery.</p></div>
+    <div class="card glass"><div class="icon">🤝</div><h3>Personal Training</h3><p>One-to-one coaching around your goal.</p></div>
+  </div>
+</section>
+
+<section id="gallery" class="split">
+  <div class="card glass photo"><img src="images/gym.jpg" width="720" height="1280" loading="lazy" alt="Athlete flexing both arms on the gym floor"></div>
+  <div>
+    <div class="eyebrow">Inside the club</div>
+    <h2>Train at <span>Promaker</span></h2>
+    <p style="color:var(--muted); margin-bottom:28px">Show up, put in the work and track your progress, one session at a time.</p>
+    <a class="btn" href="#contact">Visit the Gym</a>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="eyebrow">Membership</div>
+  <h2>Choose your <span>plan</span></h2>
+  <!-- Replace ₹ ---- with your real prices -->
+  <div class="grid">
+    <div class="card glass"><h3>Monthly</h3><div class="price">₹ ----</div><ul><li>Gym access</li><li>Basic guidance</li></ul><a class="btn ghost" href="#enquiry" data-plan="Monthly">Select</a></div>
+    <div class="card glass"><h3>Quarterly</h3><div class="price">₹ ----</div><ul><li>Gym access</li><li>Workout plan</li></ul><a class="btn ghost" href="#enquiry" data-plan="Quarterly">Select</a></div>
+    <div class="card glass featured"><h3>Yearly</h3><div class="price">₹ ----</div><ul><li>Gym access</li><li>Workout plan</li><li>Progress review</li></ul><a class="btn" href="#enquiry" data-plan="Yearly">Select</a></div>
+  </div>
+</section>
+
+<section id="enquiry" class="split">
+  <div>
+    <div class="eyebrow">Get started</div>
+    <h2>Enquire <span>now</span></h2>
+    <p style="color:var(--muted)">Share your details and your fitness goal.</p>
+  </div>
+  <form id="form" class="glass">
+    <input name="name" placeholder="Your name" aria-label="Your name" required maxlength="60">
+    <input name="phone" type="tel" placeholder="10-digit mobile number" aria-label="Mobile number" required pattern="[6-9][0-9]{9}" maxlength="10">
+    <select name="plan" aria-label="Plan"><option>Monthly</option><option>Quarterly</option><option>Yearly</option></select>
+    <textarea name="message" rows="3" placeholder="Your fitness goal (optional)" aria-label="Message" maxlength="500"></textarea>
+    <button>Send Enquiry</button>
+    <p id="status" role="status"></p>
+  </form>
+</section>
+
+<section id="contact">
+  <div class="contact glass">
+    <h2>Visit <span>us</span></h2>
+    <p>📍 Sector 15, Noida, Uttar Pradesh</p>
+    <p>📞 Phone: add your number &nbsp;|&nbsp; 🕒 Timings: add your hours</p>
+    <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Promaker+Health+and+Fitness+Club+Sector+15+Noida">Open in Google Maps</a>
+  </div>
+</section>
+
+<footer>© 2026 Promaker Health &amp; Fitness Club</footer>
+
+<script>
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Plan buttons pre-fill the form
+  document.querySelectorAll('[data-plan]').forEach(a =>
+    a.addEventListener('click', () => document.querySelector('[name=plan]').value = a.dataset.plan));
+
+  // 3D card tilt
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      if (calm || e.pointerType !== 'mouse') return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--mx', x * 100 + '%');
+      card.style.setProperty('--my', y * 100 + '%');
+      card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 12}deg) rotateY(${(x - 0.5) * 12}deg)`;
+    });
+    card.addEventListener('pointerleave', () => card.style.transform = '');
+  });
+
+  // Cards rise in while scrolling
+  if ('IntersectionObserver' in window && !calm) {
+    const watcher = new IntersectionObserver(list => list.forEach(i => {
+      if (i.isIntersecting) { i.target.classList.remove('reveal'); watcher.unobserve(i.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.card').forEach(c => { c.classList.add('reveal'); watcher.observe(c); });
+  }
+
+  // Send the form to our backend
+  const form = document.getElementById('form');
+  const statusText = document.getElementById('status');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const button = form.querySelector('button');
+    button.disabled = true;
+    statusText.textContent = 'Sending...';
+    try {
+      const res = await fetch('/api/enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
+      form.reset();
+      statusText.textContent = 'Thank you! Your enquiry has been saved.';
+    } catch (err) {
+      statusText.textContent = 'Could not send. ' + err.message;
+    }
+    button.disabled = false;
+  });
+</script>
+
+<!-- ===== 3D scene (Three.js) ===== -->
+<script type="module">
+  import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvas = document.getElementById('scene');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+  camera.position.z = 12;
+
+  // Studio reflections: glowing panels that the metal can mirror
+  const studio = new THREE.Scene();
+  studio.background = new THREE.Color(0x15151a);
+  function panel(color, power, w, h, x, y, z) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(power), side: THREE.DoubleSide }));
+    m.position.set(x, y, z); m.lookAt(0, 0, 0); studio.add(m);
+  }
+  panel(0xffffff, 5, 10, 3, 0, 8, 2);
+  panel(0xffc873, 4, 3, 9, -8, 0, 2);
+  panel(0xff5a1f, 3, 3, 9, 8, -1, -2);
+  panel(0xffffff, 2, 8, 1, 0, -2, 9);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(studio, 0.04).texture;
+
+  const chrome = new THREE.MeshStandardMaterial({ color: 0xdfe2e8, metalness: 1, roughness: 0.18 });
+  const grip   = new THREE.MeshStandardMaterial({ color: 0x9a9ca3, metalness: 1, roughness: 0.55 });
+  const iron   = new THREE.MeshStandardMaterial({ color: 0x24242a, metalness: 0.85, roughness: 0.32 });
+  const gold   = new THREE.MeshStandardMaterial({ color: 0xe8b863, metalness: 1, roughness: 0.22 });
+
+  const bell = new THREE.Group();
+  function add(geometry, material, x) {
+    const m = new THREE.Mesh(geometry, material);
+    m.rotation.z = -Math.PI / 2; m.position.x = x; bell.add(m);
+  }
+  // A weight plate with rounded edges: draw its outline, then spin it
+  function plate(radius, width) {
+    const h = width / 2, b = 0.09;
+    const pts = [[0.2,-h],[radius-b,-h],[radius-b*0.3,-h+b*0.3],[radius,-h+b],[radius,h-b],[radius-b*0.3,h-b*0.3],[radius-b,h],[0.2,h]];
+    return new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), 72);
+  }
+  const rod = (r, l) => new THREE.CylinderGeometry(r, r, l, 48);
+  const ring = (r, x) => { const m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.035, 16, 90), gold); m.rotation.y = Math.PI / 2; m.position.x = x; bell.add(m); };
+
+  add(rod(0.2, 5.8), chrome, 0);
+  add(rod(0.23, 1.8), grip, 0);
+  for (let i = -8; i <= 8; i++) ring(0.215, i * 0.1);   // grip grooves
+  [-1, 1].forEach(s => {
+    add(rod(0.34, 0.22), gold,  s * 1.28);
+    add(plate(1.45, 0.42), iron, s * 1.66);
+    add(plate(1.18, 0.36), iron, s * 2.11);
+    add(plate(0.88, 0.32), iron, s * 2.51);
+    add(rod(0.36, 0.2), chrome, s * 2.82);
+    add(rod(0.22, 0.2), gold,   s * 3.0);
+    ring(1.08, s * 1.88); ring(0.62, s * 2.68);
+  });
+  scene.add(bell);
+
+  // Floating gold dust
+  const spots = new Float32Array(900);
+  for (let i = 0; i < spots.length; i++) spots[i] = (Math.random() - 0.5) * 26;
+  const dustGeo = new THREE.BufferGeometry();
+  dustGeo.setAttribute('position', new THREE.BufferAttribute(spots, 3));
+  const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0xe8b863, size: 0.045, transparent: true, opacity: 0.7 }));
+  scene.add(dust);
+
+  // Mouse look + drag to spin
+  let mx = 0, my = 0, spinExtra = 0, dragX = null;
+  addEventListener('pointermove', e => {
+    mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5;
+    if (dragX !== null) { spinExtra += (e.clientX - dragX) * 0.01; dragX = e.clientX; }
+  });
+  const hero = document.querySelector('.hero');
+  hero.addEventListener('pointerdown', e => { if (!e.target.closest('a')) dragX = e.clientX; });
+  ['pointerup', 'pointercancel'].forEach(n => addEventListener(n, () => dragX = null));
+
+  let viewW, viewH, mobile;
+  function resize() {
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+    camera.aspect = canvas.clientWidth / canvas.clientHeight;
+    camera.updateProjectionMatrix();
+    viewH = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    viewW = viewH * camera.aspect;
+    mobile = innerWidth < 800;
+  }
+  addEventListener('resize', resize); resize();
+
+  let x = null, y = 0;
+  renderer.setAnimationLoop(ms => {
+    const t = calm ? 0 : ms / 1000;
+    const screens = scrollY / innerHeight;                    // how far we scrolled
+    const away = Math.min(screens, 1);                        // 0 at top, 1 after hero
+    const tx = mobile ? 0 : viewW * 0.23 * Math.cos(Math.min(screens, 6) * Math.PI * 0.8);
+    const ty = mobile ? viewH * 0.17 * (1 - away) : 0;
+    x = x === null ? tx : x + (tx - x) * 0.05;
+    y += (ty - y) * 0.08;
+    bell.position.set(x, y + Math.sin(t * 1.3) * 0.15, 0);
+    bell.scale.setScalar(Math.min(1.05, viewW / (mobile ? 7.2 : 13)));
+    bell.rotation.set(0.3 + my * 0.5 + screens * 0.7, t * 0.35 + mx * 0.7 + spinExtra + screens * 1.4, -0.28);
+    canvas.style.opacity = 1 - away * 0.65;                   // fade so text stays readable
+    dust.rotation.y = t * 0.03;
+    dust.position.y = screens * 0.4;
+    renderer.render(scene, camera);
+  });
+</script>
+</body>
+</html>

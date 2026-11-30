@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promaker Admin</title>
+<style>
+  body { font-family:system-ui, sans-serif; background:#0b0c10; color:#f4f4f5; padding:24px; }
+  input, button { font:inherit; padding:10px; border-radius:6px; border:1px solid #333; }
+  button { background:#ff5a1f; color:#fff; border:0; }
+  .wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; margin-top:20px; }
+  th, td { border:1px solid #333; padding:8px; text-align:left; }
+</style>
+</head>
+<body>
+<h1>Enquiries</h1>
+<form id="login">
+  <input type="password" id="password" placeholder="Admin password" required>
+  <button>Show</button>
+</form>
+<p id="status"></p>
+<div class="wrap"><table id="table"></table></div>
+<script>
+  document.getElementById('login').addEventListener('submit', async e => {
+    e.preventDefault();
+    const res = await fetch('/api/enquiries', {
+      headers: { 'x-admin-password': document.getElementById('password').value }
+    });
+    const data = await res.json();
+    const table = document.getElementById('table');
+    table.textContent = '';
+    document.getElementById('status').textContent = res.ok ? data.length + ' enquiries' : data.error;
+    if (!res.ok) return;
+    const cols = ['created_at', 'name', 'phone', 'plan', 'message'];
+    const head = table.insertRow();
+    ['Date (IST)', 'Name', 'Phone', 'Plan', 'Message'].forEach(h => head.insertCell().textContent = h);
+    // textContent keeps visitor input from running as code
+    data.forEach(row => {
+      const tr = table.insertRow();
+      cols.forEach(c => tr.insertCell().textContent = row[c]);
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3001:3001"
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in a .env file}
+    volumes:
+      - gymdata:/app/data   # keeps enquiries safe across restarts
+    restart: unless-stopped
+volumes:
+  gymdata:
