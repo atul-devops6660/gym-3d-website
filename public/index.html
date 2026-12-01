@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Promaker Health &amp; Fitness Club | Sector 15, Noida</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CjxkZWZzPgogPGxpbmVhckdyYWRpZW50IGlkPSJnIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjI0MCIgeTE9IjEzMCIgeDI9IjQ2MCIgeTI9IjM5MCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmMGNjIi8+PHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiNlOGI4NjMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjVhMWYiLz48L2xpbmVhckdyYWRpZW50PgogPHJhZGlhbEdyYWRpZW50IGlkPSJnbG93IiBjeD0iLjgiIGN5PSIuMiIgcj0iLjgiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNhMmMxNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA1MDUwNiIvPjwvcmFkaWFsR3JhZGllbnQ+CjwvZGVmcz4KPHJlY3QgeD0iOCIgeT0iOCIgd2lkdGg9IjQ5NiIgaGVpZ2h0PSI0OTYiIHJ4PSIxMTIiIGZpbGw9InVybCgjZ2xvdykiIHN0cm9rZT0iI2U4Yjg2MyIgc3Ryb2tlLXdpZHRoPSIxMiIvPgo8cGF0aCBmaWxsPSIjZjZmM2VlIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik02MiAxMjZIMTY4UTIyNiAxMjYgMjI2IDE4NFYyNDBRMjI2IDI5OCAxNjggMjk4SDEyMlYzODZINjJaIE0xMjIgMTgwVjI0NEgxNTRRMTY2IDI0NCAxNjYgMjMyVjE5MlExNjYgMTgwIDE1NCAxODBaIi8+CjxwYXRoIGZpbGw9InVybCgjZykiIGQ9Ik0yNDIgMTI2SDMwNkwzNDYgMjM4TDM4NiAxMjZINDUwVjM4NkgzOTRWMjQwTDM2NiAzMThIMzI2TDI5OCAyNDBWMzg2SDI0MloiLz4KPC9zdmc+">
 <meta name="description" content="Promaker Health and Fitness Club, a gym in Sector 15, Noida.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;800&display=swap">
 <style>
@@ -79,6 +80,10 @@
   .post h3 { line-height:1.15; }
   .post summary { margin-top:16px; color:var(--gold); font-weight:800; font-size:.9rem; cursor:pointer; }
   .post h4 { color:var(--text); margin:18px 0 4px; }
+  [hidden] { display:none !important; }
+  .stars { color:var(--gold); font-size:1.2rem; letter-spacing:3px; }
+  .review blockquote { margin:12px 0 20px; overflow-wrap:anywhere; }
+  .review h3 { margin:0; }
   .featured { border-color:var(--gold); box-shadow:0 0 60px rgba(232,184,99,.25); }
 
   .split { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:50px; align-items:center; }
@@ -200,6 +205,13 @@
   </div>
 </section>
 
+<!-- Client reviews: stays hidden until you add a review below -->
+<section id="reviews" hidden>
+  <div class="eyebrow">Client stories</div>
+  <h2>Client <span>reviews</span></h2>
+  <div class="grid" id="reviewList"></div>
+</section>
+
 <section id="plans">
   <div class="eyebrow">Membership</div>
   <h2>Choose your <span>plan</span></h2>
@@ -237,6 +249,32 @@
 </section>
 
 <footer>© 2026 Promaker Health &amp; Fitness Club</footer>
+
+<script>
+  // ===== ADD YOUR CLIENT REVIEWS HERE =====
+  // Copy the example line, remove the // and use your client's real words.
+  const reviews = [
+    // { name: 'Client name', goal: 'What they trained for', rating: 5, text: 'Their review' },
+  ];
+
+  reviews.forEach(r => {
+    const card = document.createElement('figure');
+    card.className = 'card glass review';
+    const add = (tag, text, cls = '') => {
+      const el = document.createElement(tag);
+      el.textContent = text; el.className = cls; card.append(el); return el;
+    };
+    if (r.rating >= 1 && r.rating <= 5) {
+      const n = Math.round(r.rating);
+      add('div', '★'.repeat(n) + '☆'.repeat(5 - n), 'stars').setAttribute('aria-label', n + ' out of 5 stars');
+    }
+    add('blockquote', '“' + r.text + '”');
+    add('h3', r.name);
+    if (r.goal) add('p', r.goal);
+    document.getElementById('reviewList').append(card);
+  });
+  document.getElementById('reviews').hidden = reviews.length === 0;
+</script>
 
 <script>
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
