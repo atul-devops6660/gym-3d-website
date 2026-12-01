@@ -7,6 +7,10 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CjxkZWZzPgogPGxpbmVhckdyYWRpZW50IGlkPSJnIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjI0MCIgeTE9IjEzMCIgeDI9IjQ2MCIgeTI9IjM5MCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmMGNjIi8+PHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiNlOGI4NjMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjVhMWYiLz48L2xpbmVhckdyYWRpZW50PgogPHJhZGlhbEdyYWRpZW50IGlkPSJnbG93IiBjeD0iLjgiIGN5PSIuMiIgcj0iLjgiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNhMmMxNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA1MDUwNiIvPjwvcmFkaWFsR3JhZGllbnQ+CjwvZGVmcz4KPHJlY3QgeD0iOCIgeT0iOCIgd2lkdGg9IjQ5NiIgaGVpZ2h0PSI0OTYiIHJ4PSIxMTIiIGZpbGw9InVybCgjZ2xvdykiIHN0cm9rZT0iI2U4Yjg2MyIgc3Ryb2tlLXdpZHRoPSIxMiIvPgo8cGF0aCBmaWxsPSIjZjZmM2VlIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik02MiAxMjZIMTY4UTIyNiAxMjYgMjI2IDE4NFYyNDBRMjI2IDI5OCAxNjggMjk4SDEyMlYzODZINjJaIE0xMjIgMTgwVjI0NEgxNTRRMTY2IDI0NCAxNjYgMjMyVjE5MlExNjYgMTgwIDE1NCAxODBaIi8+CjxwYXRoIGZpbGw9InVybCgjZykiIGQ9Ik0yNDIgMTI2SDMwNkwzNDYgMjM4TDM4NiAxMjZINDUwVjM4NkgzOTRWMjQwTDM2NiAzMThIMzI2TDI5OCAyNDBWMzg2SDI0MloiLz4KPC9zdmc+">
 <meta name="description" content="Promaker Health and Fitness Club, a gym in Sector 15, Noida.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;800&display=swap">
+<script>
+  // apply the saved theme before the page is drawn (dark is the default)
+  try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}
+</script>
 <style>
   /* ===== 1. THEME: change colours here ===== */
   :root { --bg:#050506; --text:#f6f3ee; --muted:#b9b4ab; --gold:#e8b863; --ember:#ff5a1f;
@@ -97,13 +101,71 @@
   .contact { text-align:center; border-radius:32px; padding:70px 20px; }
   .contact p { color:var(--muted); margin-bottom:14px; }
   footer { text-align:center; padding:30px; color:var(--muted); font-size:.85rem; }
-  .reveal { opacity:0; translate:0 50px; }
+  .reveal { opacity:0; translate:0 14px; }
 
   @media (max-width:800px) {
     nav { border-radius:22px; padding:10px 16px; } nav .btn { display:none; } nav div { gap:18px; }
     .hero { justify-content:flex-end; } section { padding:80px 6%; }
   }
   @media (prefers-reduced-motion:reduce) { .ticker div { animation:none; } }
+
+  /* ===== LIGHT / DARK button ===== */
+  #themeBtn { position:fixed; z-index:20; right:18px; bottom:18px; width:52px; height:52px; padding:0; display:grid; place-items:center;
+        border-radius:50%; border:1px solid var(--line); background:var(--toggle-bg, #17140f); color:inherit; font-size:1.4rem; line-height:1;
+        cursor:pointer; box-shadow:0 8px 24px rgba(0,0,0,.3); }
+  #themeBtn:hover { border-color:var(--gold); }
+  #themeBtn:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+
+  /* ===== LIGHT THEME: change light colours here ===== */
+  :root[data-theme="light"] { color-scheme:light; --bg:#faf6ee; --text:#1c1813; --muted:#5c554a; --gold:#865809;
+        --line:rgba(40,28,10,.16); --toggle-bg:#fff; }
+  [data-theme="light"] .glass { background:linear-gradient(140deg, rgba(255,255,255,.85), rgba(255,255,255,.55));
+        box-shadow:0 20px 45px rgba(90,65,25,.14), inset 0 1px 0 #fff; }
+  [data-theme="light"] .btn:not(.ghost), [data-theme="light"] button:not(#themeBtn) { background:linear-gradient(110deg, #f7d99a, #e8b863 45%, #d19c45); }
+  [data-theme="light"] h1 span, [data-theme="light"] h2 span { background:linear-gradient(100deg, #7a5208, #a86a08 40%, #c93d0a); -webkit-background-clip:text; background-clip:text; }
+  [data-theme="light"] .ticker { background:rgba(255,255,255,.6); }
+  [data-theme="light"] :is(input, select, textarea) { background:#fff; }
+  [data-theme="light"] select option { background:#fff; }
+  /* premium look: gold rim, glossy face, gold icon */
+  #themeBtn { width:56px; height:56px; border:1.5px solid transparent;
+        background:radial-gradient(circle at 30% 22%, #3b301d, #14100a 62%, #070605) padding-box,
+                   linear-gradient(140deg, #fff0cc, #e8b863 35%, #6f4d17 65%, #f3cf85) border-box;
+        box-shadow:0 10px 28px rgba(0,0,0,.45), 0 0 22px rgba(232,184,99,.28), inset 0 1px 0 rgba(255,255,255,.14);
+        transition:translate .25s, box-shadow .25s; }
+  #themeBtn:hover { translate:0 -3px; box-shadow:0 14px 34px rgba(0,0,0,.5), 0 0 34px rgba(232,184,99,.55), inset 0 1px 0 rgba(255,255,255,.14); }
+  [data-theme="light"] #themeBtn { background:radial-gradient(circle at 30% 22%, #fff, #fbf2df 65%, #f1e0bb) padding-box,
+                   linear-gradient(140deg, #f3cf85, #b9832f 40%, #fff0cc 65%, #9a6a1c) border-box;
+        box-shadow:0 10px 26px rgba(120,85,25,.28), inset 0 1px 0 #fff; }
+  #themeBtn svg { width:28px; height:28px; transition:rotate .4s; }
+  #themeBtn:hover svg { rotate:18deg; }
+  #themeBtn stop:nth-child(1) { stop-color:#fff3d1; }
+  #themeBtn stop:nth-child(2) { stop-color:#e8b863; }
+  #themeBtn stop:nth-child(3) { stop-color:#c98a2c; }
+  [data-theme="light"] #themeBtn stop:nth-child(1) { stop-color:#c9922f; }
+  [data-theme="light"] #themeBtn stop:nth-child(2) { stop-color:#9a6812; }
+  [data-theme="light"] #themeBtn stop:nth-child(3) { stop-color:#6d4606; }
+  @media (prefers-reduced-motion:reduce) { #themeBtn, #themeBtn svg { transition:none; } }
+
+  /* the dark / light button switches instantly, with no animation */
+  #themeBtn, #themeBtn svg { transition:none; }
+  #themeBtn:hover, #themeBtn:hover svg { translate:none; rotate:none; }
+
+  /* ===== FADE ANIMATIONS: only opacity and movement, which browsers draw smoothly ===== */
+  @media (prefers-reduced-motion:no-preference) {
+    @view-transition { navigation:auto; }   /* fade between pages, in supported browsers */
+    @keyframes fadeIn { from { opacity:0; translate:0 14px; } }
+    .wait { opacity:0; }
+    .show { animation:fadeIn .7s cubic-bezier(.25,.6,.3,1) backwards; }
+    nav { animation:fadeIn .7s cubic-bezier(.25,.6,.3,1) 0s backwards; }
+    .hero > * { animation:fadeIn .7s cubic-bezier(.25,.6,.3,1) 0s backwards; }
+    .hero > :nth-child(2) { animation-delay:.1s; }
+    .hero > :nth-child(3) { animation-delay:.2s; }
+    .hero > :nth-child(4) { animation-delay:.3s; }
+    .ticker { animation:fadeIn .7s cubic-bezier(.25,.6,.3,1) 0.4s backwards; }
+    .post details[open] > :not(summary) { animation:fadeIn .5s backwards; }
+    .ticker div { will-change:transform; }
+  }
+  @media (max-width:800px) { .glass { -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); } }
 </style>
 </head>
 <body>
@@ -218,7 +280,7 @@
   <!-- Replace ₹ ---- with your real prices -->
   <div class="grid">
     <div class="card glass"><h3>Monthly</h3><div class="price">₹ 3999</div><ul><li>Gym access</li><li>Basic guidance</li></ul><a class="btn ghost" href="#enquiry" data-plan="Monthly">Select</a></div>
-    <div class="card glass"><h3>Quarterly</h3><div class="price">₹ 9999-</div><ul><li>Gym access</li><li>Workout plan</li></ul><a class="btn ghost" href="#enquiry" data-plan="Quarterly">Select</a></div>
+    <div class="card glass"><h3>Quarterly</h3><div class="price">₹ 9999</div><ul><li>Gym access</li><li>Workout plan</li></ul><a class="btn ghost" href="#enquiry" data-plan="Quarterly">Select</a></div>
     <div class="card glass featured"><h3>Yearly</h3><div class="price">₹ 15999</div><ul><li>Gym access</li><li>Workout plan</li><li>Progress review</li></ul><a class="btn" href="#enquiry" data-plan="Yearly">Select</a></div>
   </div>
 </section>
@@ -336,7 +398,7 @@
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canvas = document.getElementById('scene');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
@@ -436,6 +498,48 @@
     dust.position.y = screens * 0.4;
     renderer.render(scene, camera);
   });
+</script>
+<button type="button" id="themeBtn"></button>
+<script>
+  // ===== Manual light / dark switch =====
+  (() => {
+    const root = document.documentElement, btn = document.getElementById('themeBtn');
+    // gold icons: sun is shown in dark mode, moon in light mode
+    const svg = shape => '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="themeGold" gradientUnits="userSpaceOnUse" x1="5" y1="4" x2="27" y2="28">'
+      + '<stop offset="0"/><stop offset=".5"/><stop offset="1"/></linearGradient></defs>' + shape + '</svg>';
+    const sun = svg('<circle cx="16" cy="16" r="6.2" fill="url(#themeGold)"/><path fill="none" stroke="url(#themeGold)" stroke-width="2" stroke-linecap="round" '
+      + 'd="M16 2.5v4M16 25.5v4M2.5 16h4M25.5 16h4M7 7l2 2M23 23l2 2M25 7l-2 2M9 23l-2 2"/>');
+    const moon = svg('<path fill="url(#themeGold)" d="M14 5a11.5 11.5 0 1 0 13 15.5A10 10 0 0 1 14 5Z"/>'
+      + '<path fill="url(#themeGold)" d="M23 3q.8 4.200 5 5-4.200.8-5 5-.8-4.200-5-5 4.200-.8 5-5Z"/>');
+    const show = light => {
+      if (light) root.dataset.theme = 'light'; else delete root.dataset.theme;
+      btn.innerHTML = light ? moon : sun;
+      btn.title = light ? 'Switch to dark mode' : 'Switch to light mode';
+      btn.setAttribute('aria-label', btn.title);
+    };
+    const saved = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
+    show(root.dataset.theme === 'light');
+    btn.addEventListener('click', () => {
+      const light = root.dataset.theme !== 'light';
+      show(light);
+      try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch {}
+    });
+    // keep in step after the Back button, or a change made in another tab
+    const sync = () => { const t = saved(); if (t) show(t === 'light'); };
+    addEventListener('pageshow', sync);
+    addEventListener('storage', sync);
+  })();
+</script>
+<script>
+  // headings and boxes fade in as you scroll to them
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const seen = new IntersectionObserver(list => list.forEach(i => {
+      if (!i.isIntersecting) return;
+      seen.unobserve(i.target);
+      i.target.classList.replace('wait', 'show');
+    }), { rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('section > .eyebrow, section > h2, .split > div:not(.card) > *, #form, .contact, .blog-title, footer').forEach(el => { el.classList.add('wait'); seen.observe(el); });
+  }
 </script>
 </body>
 </html>
