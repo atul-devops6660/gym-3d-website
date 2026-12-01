@@ -2,45 +2,229 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Promaker Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Promaker Admin · Enquiries</title>
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;800&display=swap">
 <style>
-  body { font-family:system-ui, sans-serif; background:#0b0c10; color:#f4f4f5; padding:24px; }
-  input, button { font:inherit; padding:10px; border-radius:6px; border:1px solid #333; }
-  button { background:#ff5a1f; color:#fff; border:0; }
-  .wrap { overflow-x:auto; }
-  table { width:100%; border-collapse:collapse; margin-top:20px; }
-  th, td { border:1px solid #333; padding:8px; text-align:left; }
+  :root {
+    --gold: #e8b862; --gold-light: #f8dc9c; --gold-dark: #b9832f; --orange: #fb6428;
+    --text: #f5f1ec; --muted: #a9a29a; --line: rgba(255,255,255,.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+
+  body {
+    min-height: 100vh; color: var(--text); background: #050505;
+    font-family: Manrope, system-ui, sans-serif; overflow-x: hidden;
+  }
+
+  /* ---------- 3D background ---------- */
+  .scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(60px); animation: drift 9s ease-in-out infinite alternate; }
+  .orb.a { width: 420px; height: 420px; left: calc(50% - 440px); top: 8%; background: rgba(232,184,98,.35); }
+  .orb.b { width: 380px; height: 380px; left: calc(50% + 80px); top: 42%; background: rgba(251,100,40,.32); animation-delay: -4s; }
+  .floor {
+    position: absolute; left: -50%; right: -50%; bottom: 0; height: 45%;
+    background-image:
+      linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+    background-size: 60px 60px;
+    transform: perspective(420px) rotateX(62deg); transform-origin: bottom;
+    -webkit-mask-image: linear-gradient(transparent, #000); mask-image: linear-gradient(transparent, #000);
+  }
+  @keyframes drift { to { transform: translate(40px, -30px) scale(1.12); } }
+
+  /* ---------- 3D dumbbell ---------- */
+  .stage {
+    position: fixed; z-index: -1; pointer-events: none; perspective: 900px;
+    top: 50%; left: calc(25% - 100px); transform: scale(.8);
+  }
+  .stage, .float, .dumbbell { width: 0; height: 0; transform-style: preserve-3d; }
+  .float { animation: bob 4s ease-in-out infinite alternate; }
+  .dumbbell { animation: turn 12s linear infinite; transform: rotateZ(-18deg) rotateY(35deg); }
+  .dumbbell i { position: absolute; border-radius: 50%; }
+  .plate { background: #0d0b0a; box-shadow: inset 0 0 0 2px #1d1815; }
+  .plate.line { box-shadow: inset 0 0 0 2px #3a2a1c; }
+  .plate.edge { background: radial-gradient(circle, #2b231d 0 24%, #0b0908 25% 62%, #2a211a 63% 66%, #0e0c0b 67%); box-shadow: inset 0 0 0 3px #b9832f; }
+  .brass { background: #8a5f22; box-shadow: inset 0 0 0 3px #e8b862; }
+  .steel { background: #6f6a65; box-shadow: inset 0 0 0 3px #d8d3cc; }
+  .grip { background: #7a501c; box-shadow: inset 0 0 0 3px #c9953f; }
+  .grip.line { box-shadow: inset 0 0 0 3px #fb6428; }
+  @keyframes turn {
+    from { transform: rotateZ(-18deg) rotateY(0); }
+    to   { transform: rotateZ(-18deg) rotateY(360deg); }
+  }
+  @keyframes bob { from { transform: translateY(-14px); } to { transform: translateY(14px); } }
+  body:has(#loginView[hidden]) .stage { display: none; }
+  @media (min-width: 1300px) { .stage { transform: scale(1.15); } }
+  @media (max-width: 960px) { .stage { top: 14%; left: 50%; transform: scale(.65); } }
+  @media (max-height: 640px) and (max-width: 960px) { .stage { opacity: .25; } }
+
+  /* ---------- frosted glass ---------- */
+  .glass {
+    background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+    -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%);
+    border: 1px solid var(--line); border-top-color: rgba(255,255,255,.28);
+    box-shadow: 0 30px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .brand { font-family: "Bebas Neue", Impact, sans-serif; letter-spacing: 3px; }
+  .brand span { color: var(--gold); }
+
+  /* ---------- centred login ---------- */
+  .center { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 24px; perspective: 1000px; }
+  .card {
+    width: min(400px, 100%); padding: 44px 34px; border-radius: 28px; text-align: center;
+    transform-style: preserve-3d; transition: transform .15s ease-out;
+  }
+  .card .brand { font-size: clamp(36px, 11vw, 48px); transform: translateZ(40px); }
+  .eyebrow { color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: 5px; margin-bottom: 30px; }
+  form { display: grid; gap: 16px; transform: translateZ(25px); }
+  input {
+    width: 100%; padding: 15px 22px; border-radius: 999px; border: 1px solid var(--line);
+    background: rgba(0,0,0,.4); color: var(--text); font: inherit; text-align: center; outline: none;
+  }
+  input:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(232,184,98,.18); }
+  button {
+    padding: 14px 28px; border: 0; border-radius: 999px; cursor: pointer;
+    font: inherit; font-weight: 800; color: #1a1208;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold) 50%, var(--gold-dark));
+    box-shadow: 0 10px 30px rgba(232,184,98,.28); transition: transform .2s, box-shadow .2s;
+  }
+  button:hover { transform: translateY(-2px); box-shadow: 0 14px 38px rgba(232,184,98,.45); }
+  button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  button:disabled { opacity: .6; cursor: wait; }
+  #status { min-height: 22px; margin-top: 16px; color: #ff9a76; font-size: 14px; }
+
+  /* ---------- dashboard ---------- */
+  #dashboard { width: min(1200px, 100%); margin: 0 auto; padding: 24px 16px 60px; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px 14px 30px; border-radius: 999px; }
+  .nav .brand { font-size: 32px; }
+  .heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; margin: 44px 4px 20px; }
+  h1 {
+    font-family: "Bebas Neue", Impact, sans-serif; font-weight: 400; font-size: clamp(48px, 8vw, 80px); line-height: 1;
+    background: linear-gradient(90deg, #ffedc2, var(--gold), var(--orange));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  #count { padding: 8px 18px; border-radius: 999px; color: var(--gold-light); font-weight: 600; }
+  .wrap { border-radius: 24px; overflow-x: auto; }
+  table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 14px; }
+  td { padding: 16px 20px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  tr:first-child td { color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; background: rgba(0,0,0,.3); }
+  tr:not(:first-child):hover { background: rgba(232,184,98,.08); }
+  tr:last-child td { border-bottom: 0; }
+  td:nth-child(-n+3) { white-space: nowrap; }
+  td:last-child { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 240px; }
+
+  @media (prefers-reduced-motion: reduce) { .orb { animation: none; } }
 </style>
 </head>
 <body>
-<h1>Enquiries</h1>
-<form id="login">
-  <input type="password" id="password" placeholder="Admin password" required>
-  <button>Show</button>
-</form>
-<p id="status"></p>
-<div class="wrap"><table id="table"></table></div>
+<div class="scene" aria-hidden="true">
+  <div class="orb a"></div><div class="orb b"></div>
+  <div class="floor"></div>
+</div>
+
+<div class="stage" aria-hidden="true"><div class="float"><div class="dumbbell" id="dumbbell"></div></div></div>
+
+<main class="center" id="loginView">
+  <div class="card glass" id="card">
+    <div class="brand">PRO<span>MAKER</span></div>
+    <p class="eyebrow">ADMIN ACCESS</p>
+    <form id="login">
+      <input type="password" id="password" placeholder="Admin password" aria-label="Admin password" autocomplete="current-password" required autofocus>
+      <button id="submit">Show Enquiries</button>
+    </form>
+    <p id="status" role="alert"></p>
+  </div>
+</main>
+
+<main id="dashboard" hidden>
+  <nav class="nav glass">
+    <div class="brand">PRO<span>MAKER</span></div>
+    <button type="button" id="lock">Lock</button>
+  </nav>
+  <div class="heading">
+    <h1>Enquiries</h1>
+    <p id="count" class="glass"></p>
+  </div>
+  <div class="wrap glass"><table id="table"></table></div>
+</main>
+
 <script>
-  document.getElementById('login').addEventListener('submit', async e => {
+  const $ = id => document.getElementById(id);
+
+  $('login').addEventListener('submit', async e => {
     e.preventDefault();
-    const res = await fetch('/api/enquiries', {
-      headers: { 'x-admin-password': document.getElementById('password').value }
+    $('status').textContent = '';
+    $('submit').disabled = true;
+    try {
+      const res = await fetch('/api/enquiries', {
+        headers: { 'x-admin-password': $('password').value }
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        $('status').textContent = data.error || 'Could not load enquiries';
+        return;
+      }
+      const table = $('table');
+      table.textContent = '';
+      const cols = ['created_at', 'name', 'phone', 'plan', 'message'];
+      const head = table.insertRow();
+      ['Date (IST)', 'Name', 'Phone', 'Plan', 'Message'].forEach(h => head.insertCell().textContent = h);
+      // textContent keeps visitor input from running as code
+      data.forEach(row => {
+        const tr = table.insertRow();
+        cols.forEach(c => tr.insertCell().textContent = row[c] ?? '');
+      });
+      $('count').textContent = data.length + (data.length === 1 ? ' enquiry' : ' enquiries');
+      $('password').value = '';
+      $('loginView').hidden = true;
+      $('dashboard').hidden = false;
+    } catch {
+      $('status').textContent = 'Server not reachable. Please try again.';
+    } finally {
+      $('submit').disabled = false;
+    }
+  });
+
+  // Lock clears the data from the page and returns to login
+  $('lock').addEventListener('click', () => {
+    $('table').textContent = '';
+    $('dashboard').hidden = true;
+    $('loginView').hidden = false;
+    $('password').focus();
+  });
+
+  // 3D tilt that follows the mouse
+  const card = $('card');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $('loginView').addEventListener('mousemove', e => {
+      const x = e.clientX / innerWidth - 0.5;
+      const y = e.clientY / innerHeight - 0.5;
+      card.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
     });
-    const data = await res.json();
-    const table = document.getElementById('table');
-    table.textContent = '';
-    document.getElementById('status').textContent = res.ok ? data.length + ' enquiries' : data.error;
-    if (!res.ok) return;
-    const cols = ['created_at', 'name', 'phone', 'plan', 'message'];
-    const head = table.insertRow();
-    ['Date (IST)', 'Name', 'Phone', 'Plan', 'Message'].forEach(h => head.insertCell().textContent = h);
-    // textContent keeps visitor input from running as code
-    data.forEach(row => {
-      const tr = table.insertRow();
-      cols.forEach(c => tr.insertCell().textContent = row[c]);
-    });
+    $('loginView').addEventListener('mouseleave', () => card.style.transform = '');
+  }
+
+  // build the 3D dumbbell from thin discs stacked along one axis
+  // [start, end, radius, style]
+  [
+    [-152, -138, 18, 'brass'], [-138, -122, 30, 'steel'], [-122, -100, 70, 'plate'],
+    [-96, -70, 100, 'plate'], [-66, -56, 34, 'brass'], [-56, 56, 17, 'grip'],
+    [56, 66, 34, 'brass'], [70, 96, 100, 'plate'], [100, 122, 70, 'plate'],
+    [122, 138, 30, 'steel'], [138, 152, 18, 'brass']
+  ].forEach(([from, to, r, style]) => {
+    for (let x = from; x <= to; x += 2) {
+      const disc = document.createElement('i');
+      const edge = x === from || x + 2 > to;
+      disc.className = style + (edge ? ' edge' : (x / 2) % 3 === 0 ? ' line' : '');
+      disc.style.cssText = `width:${r * 2}px;height:${r * 2}px;margin:${-r}px;transform:translateX(${x}px) rotateY(90deg)`;
+      $('dumbbell').appendChild(disc);
+    }
   });
 </script>
 </body>
 </html>
+

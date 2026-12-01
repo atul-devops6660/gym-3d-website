@@ -22,7 +22,9 @@ db.exec(`CREATE TABLE IF NOT EXISTS enquiries (
 const FILES = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/admin': ['admin.html', 'text/html; charset=utf-8'],
-  '/images/gym.jpg': ['images/gym.jpg', 'image/jpeg'],
+  '/program.html': ['program.html', 'text/html; charset=utf-8'],
+  '/index.html': ['index.html', 'text/html; charset=utf-8'],
+  '/images/gym.jpg': ['images/gym.jpg', 'image/jpeg'],                                                     '/logo.png': ['images/logo.png', 'image/png'],
 };
 
 function sendJson(res, code, data) {

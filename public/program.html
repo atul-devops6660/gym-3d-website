@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programs | Promaker Health &amp; Fitness Club</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;800&display=swap">
+<style>
+  :root { --bg:#050506; --text:#f6f3ee; --muted:#b9b4ab; --gold:#e8b863; --ember:#ff5a1f;
+          --line:rgba(255,255,255,.13); --display:'Bebas Neue', Impact, sans-serif; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:Manrope, system-ui, sans-serif; line-height:1.65; overflow-x:hidden; }
+  .bg { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none;
+        background:radial-gradient(60% 55% at 80% 20%, rgba(232,184,99,.2), transparent 70%),
+                   radial-gradient(55% 60% at 5% 85%, rgba(255,90,31,.18), transparent 70%); }
+  .bg::after { content:""; position:absolute; inset:-50% 0 0; opacity:.5;
+        background-image:linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+        background-size:70px 70px; transform:perspective(500px) rotateX(62deg); transform-origin:bottom;
+        -webkit-mask-image:linear-gradient(transparent 45%, #000); mask-image:linear-gradient(transparent 45%, #000); }
+  .glass { background:linear-gradient(140deg, rgba(255,255,255,.1), rgba(255,255,255,.02));
+           -webkit-backdrop-filter:blur(18px) saturate(140%); backdrop-filter:blur(18px) saturate(140%);
+           border:1px solid var(--line); box-shadow:0 30px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.16); }
+  nav { position:sticky; z-index:10; top:14px; margin:14px 4% 0; display:flex; justify-content:space-between; align-items:center;
+        gap:12px; padding:10px 12px 10px 24px; border-radius:60px; }
+  .logo { font-family:var(--display); font-size:1.8rem; letter-spacing:3px; color:var(--text); text-decoration:none; }
+  .logo span { color:var(--gold); }
+  .btn { display:inline-block; border-radius:50px; padding:12px 28px; font-weight:800; font-size:.9rem; text-decoration:none;
+         background:linear-gradient(110deg, #f7d99a, var(--gold) 45%, #b98532); color:#17110a; box-shadow:0 10px 35px rgba(232,184,99,.3); }
+  main { max-width:1150px; margin:0 auto; padding:50px 6% 70px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:44px; }
+  .tabs a { padding:10px 20px; border-radius:50px; border:1px solid var(--line); color:var(--text); text-decoration:none; font-weight:600; font-size:.9rem; }
+  .tabs a:hover { border-color:var(--gold); }
+  .tabs a[aria-current] { background:var(--gold); border-color:var(--gold); color:#17110a; font-weight:800; }
+  .eyebrow { color:var(--gold); letter-spacing:4px; text-transform:uppercase; font-size:.78rem; font-weight:800; }
+  h1, h2, h3 { font-family:var(--display); font-weight:400; letter-spacing:1px; line-height:1.1; }
+  h1 { font-size:clamp(3.2rem, 9vw, 7rem); text-transform:uppercase; width:fit-content; margin:6px 0 10px; color:var(--gold);
+       background:linear-gradient(100deg, #fff0cc, var(--gold) 40%, var(--ember)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  #intro { color:var(--muted); max-width:620px; font-size:1.05rem; }
+  h2 { font-size:2.6rem; margin:54px 0 20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap:22px; }
+  .card { border-radius:24px; padding:28px 26px; transition:translate .25s, border-color .25s; }
+  .card:hover { translate:0 -6px; border-color:var(--gold); }
+  .card h3 { font-size:1.8rem; color:var(--gold); margin-bottom:12px; }
+  .card ul { list-style:none; }
+  .card li { display:flex; justify-content:space-between; gap:14px; padding:10px 0; border-top:1px solid var(--line); }
+  .card li span:last-child { color:var(--muted); text-align:right; }
+  .tips { border-radius:24px; padding:26px 30px 26px 48px; color:var(--muted); }
+  .note { color:var(--muted); font-size:.85rem; margin-top:18px; }
+  .cta { text-align:center; border-radius:30px; padding:44px 20px; margin-top:54px; }
+  .cta h2 { margin:0 0 20px; }
+  footer { text-align:center; padding:30px; color:var(--muted); font-size:.85rem; }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<nav class="glass">
+  <a class="logo" href="index.html">PRO<span>MAKER</span></a>
+  <a class="btn" href="index.html#programs">← Back</a>
+</nav>
+
+<main>
+  <div class="tabs" id="tabs"></div>
+  <div class="eyebrow">Program</div>
+  <h1 id="title"></h1>
+  <p id="intro"></p>
+
+  <h2>Sample workouts</h2>
+  <div class="grid" id="workouts"></div>
+  <p class="note">These are general sample routines. Ask a trainer to adjust them for you, and check with a doctor first if you have a health condition or injury. Stop if you feel pain, dizziness or chest discomfort.</p>
+
+  <h2>Tips</h2>
+  <ul class="tips glass" id="tips"></ul>
+
+  <div class="cta glass">
+    <h2>Ready to start?</h2>
+    <a class="btn" href="index.html#enquiry">Enquire Now</a>
+  </div>
+</main>
+
+<footer>© 2026 Promaker Health &amp; Fitness Club</footer>
+
+<script>
+  // ===== EDIT YOUR WORKOUTS HERE =====
+  // each workout: [heading, [[exercise, sets or time], ...]]
+  const programs = {
+    strength: {
+      name: 'Strength Training',
+      intro: 'Build muscle and power with free weights and machines. Try these on 3 non-consecutive days a week.',
+      workouts: [
+        ['Day 1 · Full Body A', [['Squat', '3 × 8–10'], ['Bench press', '3 × 8–10'], ['Lat pulldown', '3 × 10–12'], ['Dumbbell shoulder press', '2 × 10'], ['Plank', '3 × 30 sec']]],
+        ['Day 2 · Full Body B', [['Romanian deadlift', '3 × 8–10'], ['Incline dumbbell press', '3 × 10'], ['Seated cable row', '3 × 10–12'], ['Walking lunge', '2 × 10 each leg'], ['Dead bug', '3 × 10']]],
+        ['Day 3 · Full Body C', [['Leg press', '3 × 10–12'], ['Push-up', '3 × 8–12'], ['One-arm dumbbell row', '3 × 10 each'], ['Biceps curl', '2 × 12'], ['Triceps pushdown', '2 × 12']]]
+      ],
+      tips: ['Warm up for 5–10 minutes and do light sets first.', 'Learn correct form before adding weight.', 'Rest 1–2 minutes between sets.', 'Add weight in small steps once all reps feel controlled.']
+    },
+    cardio: {
+      name: 'Cardio',
+      intro: 'Improve stamina and heart fitness. Start easy and increase time before speed.',
+      workouts: [
+        ['Beginner · Steady', [['Brisk treadmill walk', '10 min'], ['Cycle, easy pace', '10 min'], ['Cross trainer', '5 min'], ['Cool-down walk', '5 min']]],
+        ['Intervals', [['Warm-up jog', '5 min'], ['Fast run or cycle', '30 sec'], ['Easy recovery', '90 sec'], ['Repeat fast + easy', '6–8 rounds'], ['Cool-down', '5 min']]],
+        ['Endurance', [['Treadmill jog', '15 min'], ['Rowing machine', '10 min'], ['Cycle', '15 min'], ['Stretching', '5 min']]]
+      ],
+      tips: ['At an easy pace you should be able to talk in full sentences.', 'Adults are generally advised to get at least 150 minutes of moderate activity a week.', 'Try intervals only after you are comfortable with steady cardio.', 'Drink water and wear supportive shoes.']
+    },
+    mobility: {
+      name: 'Yoga & Mobility',
+      intro: 'Work on flexibility, balance and recovery. Move slowly and keep breathing.',
+      workouts: [
+        ['Warm-up Flow', [['Cat–cow', '10 reps'], ['Arm circles', '30 sec'], ['Hip circles', '10 each side'], ['World’s greatest stretch', '5 each side']]],
+        ['Yoga Basics', [['Mountain pose', '5 breaths'], ['Downward dog', '5 breaths'], ['Warrior II', '5 breaths each'], ['Tree pose', '30 sec each'], ['Child’s pose', '1 min']]],
+        ['Recovery Stretch', [['Hamstring stretch', '30 sec each'], ['Hip flexor stretch', '30 sec each'], ['Chest doorway stretch', '30 sec'], ['Lying spinal twist', '30 sec each']]]
+      ],
+      tips: ['Stretch to mild tension, never to pain.', 'Do not bounce while holding a stretch.', 'Use a wall for support in balance poses.']
+    },
+    personal: {
+      name: 'Personal Training',
+      intro: 'One-to-one coaching around your goal. Here is a typical way to structure it.',
+      workouts: [
+        ['Step 1 · Assessment', [['Goal discussion', 'Your target'], ['Health history', 'Injuries, limits'], ['Movement check', 'Basic form']]],
+        ['Step 2 · Your Plan', [['Workout schedule', 'Days and time'], ['Exercise selection', 'Matched to level'], ['Form coaching', 'Guided practice']]],
+        ['Step 3 · Progress', [['Workout log', 'Every session'], ['Review', 'Regular check-ins'], ['Plan update', 'As you improve']]]
+      ],
+      tips: ['Share any injury or medical condition before you begin.', 'Pick a schedule you can keep.', 'Ask questions whenever a movement feels unclear.']
+    }
+  };
+
+  const el = (tag, text) => { const n = document.createElement(tag); if (text) n.textContent = text; return n; };
+  const asked = new URLSearchParams(location.search).get('p');
+  const key = Object.hasOwn(programs, asked) ? asked : 'strength';
+  const program = programs[key];
+
+  document.title = program.name + ' | Promaker Health & Fitness Club';
+  document.getElementById('title').textContent = program.name;
+  document.getElementById('intro').textContent = program.intro;
+
+  Object.entries(programs).forEach(([id, p]) => {
+    const link = el('a', p.name);
+    link.href = '?p=' + id;
+    if (id === key) link.setAttribute('aria-current', 'page');
+    document.getElementById('tabs').append(link);
+  });
+
+  program.workouts.forEach(([heading, rows]) => {
+    const card = el('div'); card.className = 'card glass';
+    const list = el('ul');
+    rows.forEach(([name, amount]) => { const li = el('li'); li.append(el('span', name), el('span', amount)); list.append(li); });
+    card.append(el('h3', heading), list);
+    document.getElementById('workouts').append(card);
+  });
+
+  program.tips.forEach(t => document.getElementById('tips').append(el('li', t)));
+</script>
+</body>
+</html>
+

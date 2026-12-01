@@ -65,12 +65,20 @@
         background:radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(247,217,154,.25), transparent 55%); }
   .card:hover::after { opacity:1; }
   .card > * { transform:translateZ(30px); }
+  .program { display:block; color:inherit; text-decoration:none; }
+  .program:hover, .program:focus-visible { border-color:var(--gold); }
+  .more { display:inline-block; margin-top:16px; color:var(--gold); font-weight:800; font-size:.9rem; }
   .card .icon { font-size:2.6rem; }
   .card h3 { font-family:var(--display); font-weight:400; font-size:1.9rem; letter-spacing:1px; margin:12px 0 4px; }
   .card p, .card li { color:var(--muted); }
   .card ul { list-style:none; margin:16px 0 26px; }
   .card li::before { content:"✦ "; color:var(--gold); }
   .price { font-family:var(--display); font-size:3.4rem; color:var(--gold); }
+  .blog-title { margin-top:80px; }
+  .blog { align-items:start; }
+  .post h3 { line-height:1.15; }
+  .post summary { margin-top:16px; color:var(--gold); font-weight:800; font-size:.9rem; cursor:pointer; }
+  .post h4 { color:var(--text); margin:18px 0 4px; }
   .featured { border-color:var(--gold); box-shadow:0 0 60px rgba(232,184,99,.25); }
 
   .split { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:50px; align-items:center; }
@@ -126,10 +134,59 @@
   <div class="eyebrow">What we offer</div>
   <h2>Our <span>programs</span></h2>
   <div class="grid">
-    <div class="card glass"><div class="icon">🏋️</div><h3>Strength Training</h3><p>Free weights and machines to build muscle and power.</p></div>
-    <div class="card glass"><div class="icon">🏃</div><h3>Cardio</h3><p>Improve stamina and heart fitness.</p></div>
-    <div class="card glass"><div class="icon">🧘</div><h3>Yoga &amp; Mobility</h3><p>Work on flexibility, balance and recovery.</p></div>
-    <div class="card glass"><div class="icon">🤝</div><h3>Personal Training</h3><p>One-to-one coaching around your goal.</p></div>
+    <a class="card glass program" href="program.html?p=strength"><div class="icon">🏋️</div><h3>Strength Training</h3><p>Free weights and machines to build muscle and power.</p><span class="more">View workouts →</span></a>
+    <a class="card glass program" href="program.html?p=cardio"><div class="icon">🏃</div><h3>Cardio</h3><p>Improve stamina and heart fitness.</p><span class="more">View workouts →</span></a>
+    <a class="card glass program" href="program.html?p=mobility"><div class="icon">🧘</div><h3>Yoga &amp; Mobility</h3><p>Work on flexibility, balance and recovery.</p><span class="more">View workouts →</span></a>
+    <a class="card glass program" href="program.html?p=personal"><div class="icon">🤝</div><h3>Personal Training</h3><p>One-to-one coaching around your goal.</p><span class="more">View workouts →</span></a>
+  </div>
+
+  <!-- ===== BLOG: copy one <article> block to add a post ===== -->
+  <h2 id="blog" class="blog-title">From the <span>blog</span></h2>
+  <div class="grid blog">
+    <article class="card glass post">
+      <div class="eyebrow">Strength Training</div>
+      <h3>Your First Month of Strength Training</h3>
+      <p>What to focus on when you are just starting.</p>
+      <details>
+        <summary>Read article</summary>
+          <h4>Learn the movements</h4><p>Start with light weights and practise the squat, hinge, push and pull. Good form comes before heavy weight.</p>
+          <h4>Be consistent</h4><p>Two or three sessions a week with a rest day between them is a sensible start.</p>
+          <h4>Track your lifts</h4><p>Write down the weight and reps. When every set feels controlled, add a small amount.</p>
+      </details>
+    </article>
+    <article class="card glass post">
+      <div class="eyebrow">Cardio</div>
+      <h3>How to Start Cardio</h3>
+      <p>Build stamina without overdoing it.</p>
+      <details>
+        <summary>Read article</summary>
+          <h4>Begin easy</h4><p>Walk or cycle at a pace where you can still talk comfortably.</p>
+          <h4>Increase slowly</h4><p>Add a few minutes each week before you try to go faster.</p>
+          <h4>Pick what you enjoy</h4><p>Treadmill, cycle or cross trainer all work. The one you will repeat is a good choice.</p>
+      </details>
+    </article>
+    <article class="card glass post">
+      <div class="eyebrow">Yoga &amp; Mobility</div>
+      <h3>A Better Warm-up</h3>
+      <p>Prepare your joints before you train.</p>
+      <details>
+        <summary>Read article</summary>
+          <h4>Move first</h4><p>Spend a few minutes on light cardio to raise your body temperature.</p>
+          <h4>Dynamic movements</h4><p>Use arm circles, hip circles and bodyweight squats before lifting.</p>
+          <h4>Save long holds</h4><p>Longer static stretches fit well after the workout.</p>
+      </details>
+    </article>
+    <article class="card glass post">
+      <div class="eyebrow">Personal Training</div>
+      <h3>Setting a Clear Fitness Goal</h3>
+      <p>Make your target easy to follow.</p>
+      <details>
+        <summary>Read article</summary>
+          <h4>Be specific</h4><p>“Train three days a week for two months” is easier to act on than “get fit”.</p>
+          <h4>Start realistic</h4><p>Choose a target that suits your schedule and current level.</p>
+          <h4>Review it</h4><p>Check progress every few weeks with your trainer and adjust.</p>
+      </details>
+    </article>
   </div>
 </section>
 
@@ -148,9 +205,9 @@
   <h2>Choose your <span>plan</span></h2>
   <!-- Replace ₹ ---- with your real prices -->
   <div class="grid">
-    <div class="card glass"><h3>Monthly</h3><div class="price">₹ ----</div><ul><li>Gym access</li><li>Basic guidance</li></ul><a class="btn ghost" href="#enquiry" data-plan="Monthly">Select</a></div>
-    <div class="card glass"><h3>Quarterly</h3><div class="price">₹ ----</div><ul><li>Gym access</li><li>Workout plan</li></ul><a class="btn ghost" href="#enquiry" data-plan="Quarterly">Select</a></div>
-    <div class="card glass featured"><h3>Yearly</h3><div class="price">₹ ----</div><ul><li>Gym access</li><li>Workout plan</li><li>Progress review</li></ul><a class="btn" href="#enquiry" data-plan="Yearly">Select</a></div>
+    <div class="card glass"><h3>Monthly</h3><div class="price">₹ 3999</div><ul><li>Gym access</li><li>Basic guidance</li></ul><a class="btn ghost" href="#enquiry" data-plan="Monthly">Select</a></div>
+    <div class="card glass"><h3>Quarterly</h3><div class="price">₹ 9999-</div><ul><li>Gym access</li><li>Workout plan</li></ul><a class="btn ghost" href="#enquiry" data-plan="Quarterly">Select</a></div>
+    <div class="card glass featured"><h3>Yearly</h3><div class="price">₹ 15999</div><ul><li>Gym access</li><li>Workout plan</li><li>Progress review</li></ul><a class="btn" href="#enquiry" data-plan="Yearly">Select</a></div>
   </div>
 </section>
 
@@ -174,7 +231,7 @@
   <div class="contact glass">
     <h2>Visit <span>us</span></h2>
     <p>📍 Sector 15, Noida, Uttar Pradesh</p>
-    <p>📞 Phone: add your number &nbsp;|&nbsp; 🕒 Timings: add your hours</p>
+    <p>📞 Phone: 9990186660 &nbsp;|&nbsp; 🕒 Timings: 06:00 AM to 11:00PM & 4:00PM TO 10:00PM</p>
     <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Promaker+Health+and+Fitness+Club+Sector+15+Noida">Open in Google Maps</a>
   </div>
 </section>
@@ -344,3 +401,4 @@
 </script>
 </body>
 </html>
+
